@@ -45,8 +45,8 @@ the W3C is what joins the parts between services.
 One event per line, in JSON, with a name that does not change:
 
 ```json
-{"level":"warn","event":"payment.unanswered","requestId":"8f0c","attempt":1,"amountCents":4400,"errorName":"TimeoutError","durationMs":4002}
-{"level":"info","event":"order.placed","requestId":"b21a","attempt":1,"amountCents":4400,"itemCount":2,"durationMs":3}
+{"level":"warn","event":"payment.unanswered","requestId":"8f0c","attempt":1,"amountCents":3600,"errorName":"TimeoutError","durationMs":4002}
+{"level":"info","event":"order.placed","requestId":"b21a","attempt":1,"amountCents":3600,"itemCount":2,"durationMs":3}
 ```
 
 The lines are shortened here. Read them and you know what happened to that person: the bank went silent, they pressed again, and it worked with the same attempt. That is why the attempt is in the log.
