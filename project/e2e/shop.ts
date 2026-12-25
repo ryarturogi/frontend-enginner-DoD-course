@@ -60,9 +60,8 @@ export class Shop {
     return this.page.getByRole("button", { name: /^Pay/ });
   }
 
-  /** Next.js adds its own empty alert for route changes, so look only inside the page. */
   problem() {
-    return this.page.getByRole("main").getByRole("alert");
+    return this.page.getByRole("region").filter({ has: this.page.locator("#problem") });
   }
 
   async expectOrderPlaced() {

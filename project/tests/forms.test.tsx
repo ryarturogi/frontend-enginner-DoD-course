@@ -16,7 +16,7 @@ describe("AddressForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Continue to payment" }));
 
-    expect(await screen.findByRole("alert")).toHaveFocus();
+    expect(await screen.findByRole("region", { name: /Check these fields/ })).toHaveFocus();
     const email = screen.getByRole("textbox", { name: "Email" });
     expect(email).toBeInvalid();
     expect(email).toHaveAccessibleDescription(/Enter an email like name@example.com/);
@@ -47,7 +47,7 @@ describe("PaymentForm", () => {
     expect(action).toHaveBeenCalledOnce();
 
     answer.resolve({ errors: {}, message: "The card was declined" });
-    expect(await screen.findByRole("alert")).toHaveTextContent("The card was declined");
+    expect(await screen.findByRole("region", { name: "The card was declined" })).toHaveFocus();
     expect(screen.getByRole("textbox", { name: "Card number" })).toHaveValue("9000");
   });
 });

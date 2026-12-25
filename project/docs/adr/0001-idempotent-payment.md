@@ -31,7 +31,9 @@ payment form carries it. [`place-order.ts`](../../src/server/place-order.ts) the
 ## Consequences
 
 - After a timeout, the customer gets the result of the first try even if they type another card.
-  The message on the page says so in plain words.
+  The message on the page says so in plain words. Our fake gateway allows this. Some providers
+  compare the two requests and answer with an error when the card changed, so with a real one you
+  would first ask what happened to the old key.
 - If the customer gets a timeout, then changes the cart, the first charge can stay without an order.
   A real shop needs a job that compares charges with orders and refunds the difference.
 - Rule 2 lives in the memory of one process. With two servers, a unique index in the database has to
