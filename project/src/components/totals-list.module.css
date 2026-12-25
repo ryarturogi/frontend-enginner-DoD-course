@@ -1,0 +1,32 @@
+/* Ruled like a page of a notebook. */
+.list {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.list > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.list dd {
+  margin: 0;
+}
+
+.list .total {
+  border-top: 2px solid var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.list > div:last-child {
+  padding-bottom: 0;
+}

@@ -1,0 +1,57 @@
+.header,
+.main,
+.footer {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+}
+
+.name {
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name:hover,
+.cart:hover {
+  color: var(--blue);
+}
+
+.count {
+  min-width: 1.75rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.main {
+  flex: 1;
+  padding-block: 1.5rem 4rem;
+}
+
+.footer {
+  padding-block: 1.25rem 2rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}

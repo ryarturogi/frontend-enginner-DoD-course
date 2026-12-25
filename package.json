@@ -1,0 +1,20 @@
+{
+  "name": "frontend-definition-of-done",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter ./project dev",
+    "done": "pnpm --filter ./project run done",
+    "exercises": "pnpm --filter ./exercises run typecheck && pnpm --filter ./exercises run verify",
+    "links": "node scripts/check-links.ts",
+    "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12"
+  }
+}

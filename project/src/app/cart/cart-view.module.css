@@ -1,0 +1,100 @@
+.lines {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.drawing {
+  grid-row: span 2;
+  width: 4.5rem;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.name,
+.detail,
+.price {
+  margin: 0;
+}
+
+.name {
+  font-size: 1.125rem;
+}
+
+.detail {
+  color: var(--ink-soft);
+}
+
+.price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  grid-column: 2 / -1;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+}
+
+.stepper > span {
+  min-width: 2rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.stepper button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--wash);
+}
+
+.empty {
+  max-width: 28rem;
+}
+
+.empty p {
+  margin: 0 0 1.5rem;
+}
+
+.skeleton {
+  display: grid;
+  gap: 1rem;
+}
+
+.skeleton span {
+  height: 6rem;
+  background: var(--rule);
+  opacity: 0.5;
+}
