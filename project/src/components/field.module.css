@@ -1,0 +1,47 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.hint {
+  color: var(--ink-soft);
+}
+
+.error {
+  color: var(--error);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.875rem;
+  /* Fields side by side stay level when only one of them has a hint. */
+  margin-top: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field [aria-invalid] {
+  border: 2px solid var(--error);
+}

@@ -1,0 +1,21 @@
+.details h2 {
+  margin: 1.75rem 0 0.4rem;
+  font-size: 1.125rem;
+}
+
+.details p {
+  margin: 0;
+  max-width: 34rem;
+}
+
+.details > :last-child {
+  margin-top: 1.75rem;
+}
+
+.number {
+  letter-spacing: 0.02em;
+}
+
+.address {
+  font-style: normal;
+}

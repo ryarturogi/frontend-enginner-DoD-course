@@ -1,0 +1,243 @@
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f4f6f8, #12151e);
+  --sheet: light-dark(#ffffff, #1a1f2b);
+  --ink: light-dark(#171b29, #eceff6);
+  --ink-soft: light-dark(#535b70, #a9b1c4);
+  --rule: light-dark(#d3d9e3, #323a4c);
+  --field-border: light-dark(#768096, #7f8aa3);
+  --blue: light-dark(#2340c4, #a3b5ff);
+  --blue-strong: light-dark(#182e93, #c3cfff);
+  --on-blue: light-dark(#ffffff, #10152b);
+  --wash: light-dark(#dfe5fb, #28314f);
+  --marker: light-dark(#ffe45c, #f2d64b);
+  --on-marker: #171b29;
+  --error: light-dark(#b0241c, #ffb1a6);
+
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-familjen), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+}
+
+/* Focus is moved to headings by script. They are not controls, so they show no ring. */
+h1:focus {
+  outline: none;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--blue-strong);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--blue);
+  color: var(--on-blue);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--blue-strong);
+  color: var(--on-blue);
+}
+
+.button-quiet {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border-color: var(--field-border);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-quiet:hover {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.text-button {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--ink);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form .button {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.form-row > * {
+  flex: 1 1 12rem;
+}
+
+/* The work on the left and the order on the right. On a phone, one after the other. */
+.split {
+  display: grid;
+  gap: 2rem;
+}
+
+.slip {
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+
+.slip .button {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.notice {
+  max-width: 34rem;
+}
+
+.notice h1 {
+  margin-bottom: 0.75rem;
+}
+
+.reference {
+  color: var(--ink-soft);
+}
+
+.drawing {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing .fill {
+  fill: var(--wash);
+  stroke: none;
+}
+
+.drawing .hole {
+  fill: var(--sheet);
+}
+
+.drawing .mark {
+  stroke: var(--marker);
+  stroke-width: 6;
+  stroke-linecap: butt;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.6rem 1rem;
+  background: var(--blue);
+  color: var(--on-blue);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  color: var(--on-blue);
+  transform: none;
+}
+
+@media (min-width: 54rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .split > section {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+@media (max-width: 53.99rem) {
+  .form .button {
+    align-self: stretch;
+  }
+}

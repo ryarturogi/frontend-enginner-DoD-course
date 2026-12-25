@@ -1,0 +1,29 @@
+.destination {
+  margin: 0 0 1.5rem;
+}
+
+.cards {
+  padding-left: 1rem;
+  border-left: 6px solid var(--marker);
+}
+
+.cards p {
+  margin: 0 0 0.5rem;
+}
+
+.cards dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 1rem;
+  margin: 0;
+}
+
+.cards dt {
+  color: var(--ink-soft);
+}
+
+.cards dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}

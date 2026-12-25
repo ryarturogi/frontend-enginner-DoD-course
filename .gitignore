@@ -1,2 +1,13 @@
-/.vscode
-/.claude
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+.env*
+!.env.example
+.DS_Store
+.vscode/
+.claude/
+.obsidian/
